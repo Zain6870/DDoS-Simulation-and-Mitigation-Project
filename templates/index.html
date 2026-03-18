@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DDoS Defense System</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #f4f4f4; margin-top: 50px; }
+        .box { background: white; padding: 20px; border-radius: 10px; display: inline-block; width: 300px; margin: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .status-healthy { color: green; }
+        .status-attack { color: red; animation: blink 0.5s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        
+        #cpu-bar-bg { width: 100%; background: #ddd; height: 30px; border-radius: 5px; margin-top: 10px; }
+        #cpu-bar-fill { height: 100%; background: green; width: 0%; border-radius: 5px; transition: width 0.5s; }
+        
+        button { padding: 10px 20px; font-size: 16px; background: blue; color: white; border: none; cursor: pointer; border-radius: 5px; margin-top: 20px;}
+        button:hover { background: darkblue; }
+    </style>
+</head>
+<body>
+    <h1>🛡️ Parallel DDoS Defense Dashboard</h1>
+    
+    <button onclick="resetSystem()">🔄 Reset System to Healthy</button>
+    <br><br>
+
+    <div class="box">
+        <h3>Server Status</h3>
+        <h2 id="status-text" class="status-healthy">Healthy</h2>
+    </div>
+
+    <div class="box">
+        <h3>Attacks Blocked</h3>
+        <h2 id="blocked-count">0</h2>
+    </div>
+
+    <div class="box">
+        <h3>CPU Load (Simulated)</h3>
+        <div id="cpu-bar-bg">
+            <div id="cpu-bar-fill"></div>
+        </div>
+        <p id="cpu-text">0%</p>
+    </div>
+
+    <script>
+        function updateStats() {
+            fetch('/stats')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('status-text').innerText = data.status;
+                    document.getElementById('blocked-count').innerText = data.blocked_count;
+                    document.getElementById('cpu-text').innerText = data.cpu + "%";
+
+                    let statusElem = document.getElementById('status-text');
+                    let barElem = document.getElementById('cpu-bar-fill');
+
+                    if (data.status === "Under Attack") {
+                        statusElem.className = "status-attack";
+                        barElem.style.backgroundColor = "red";
+                    } else {
+                        statusElem.className = "status-healthy";
+                        barElem.style.backgroundColor = "green";
+                    }
+                    barElem.style.width = data.cpu + "%";
+                });
+        }
+        
+        function resetSystem() {
+            fetch('/reset').then(() => {
+               
+                console.log("Reset command sent");
+            });
+        }
+
+        setInterval(updateStats, 1000);
+    </script>
+</body>
+</html>
