@@ -4,6 +4,16 @@ This is my final project demonstrating how parallel computing can be used in net
 
 Instead of just theorizing about DDoS attacks, I wanted to build a localized simulation to see the impact of multi-threading on a server's CPU, and then write a custom algorithm to block the attack.
 
+### Dashboard Previews
+**1. Normal Server Health**
+![Before Attack](BeforeAttack.png)
+
+**2. Server Under Parallel DDoS Attack**
+![During Attack](DuringAttack.png)
+
+**3. Automated Firewall Mitigation**
+![Attack Blocked](AttackBlocked.png)
+
 ## How it works
 
 The project is split into two main parts:
